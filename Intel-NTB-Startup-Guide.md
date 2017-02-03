@@ -140,7 +140,7 @@ This indicates that there's a proper NUMA config table and that Linux is setting
       0:  10  21 
       1:  21  10
 
-In this setup, it shows that there are 2 sockets and what memory and cores are assigned to which socket. And each socket has a NTB device. In order to get the best performance, any process using the NTB must utilize a local core and local memory. The NTB driver is already NTB aware and will pick the correct DMA channel in the socket desired.  
+In this setup, it shows that there are 2 sockets and what memory and cores are assigned to which socket. And each socket has a NTB device. In order to get the best performance, any process using the NTB must utilize a local core and local memory. The NTB driver is already NUMA aware and will pick the correct DMA channel in the socket desired.  
 
 For example, if we are to use the iperf application to measure performance. We will have 2 sides of NTB and we will call it side A and side B. On side A we will have the iperf server and on side B we will have the iperf client.  
 
