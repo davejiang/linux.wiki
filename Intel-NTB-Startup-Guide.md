@@ -49,9 +49,12 @@ Enabling VTd can help with the large memory allocation. However, earlier BIOSes 
 
 # NTB driver related items
 
-***NOTE***: Please disable irqbalance service when running NTB with the BAR0/1 hang workaround. This applies to all Haswell and Broadwell platforms. The workaround does not handle IRQ migration. To disable irqbalance on newer Fedora:  
+**NOTE:** Please disable irqbalance service when running NTB with the BAR0/1 hang workaround. This applies to all Haswell and Broadwell platforms. The workaround does not handle IRQ migration. To disable irqbalance on newer Fedora:  
     systemctl stop irqbalance.service  
-Do not attempt to change the irq core affinity.  	
+Do not attempt to change the irq core affinity.
+
+Also, add the following command line parameter to your kernel boot line in grub.
+**acpi_irq_nobalance**
 	
 ## Loading the driver
 
